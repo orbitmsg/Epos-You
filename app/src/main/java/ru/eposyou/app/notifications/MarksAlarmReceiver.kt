@@ -31,7 +31,6 @@ class MarksAlarmReceiver : BroadcastReceiver() {
                     keepAlive = false
                 }
             } catch (_: Throwable) {
-                // Keep alarm chain alive on transient network failure.
             } finally {
                 if (keepAlive) {
                     MarksNotifier.scheduleNextAlarm(appContext)

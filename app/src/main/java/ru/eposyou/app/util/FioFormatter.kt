@@ -1,9 +1,5 @@
 package ru.eposyou.app.util
 
-/**
- * Formats a person's full name strictly as "Фамилия Имя О."
- * Example: ("Иванов", "Иван", "Иванович") -> "Иванов Иван И."
- */
 object FioFormatter {
     fun format(lastName: String?, firstName: String?, middleName: String?): String {
         val last = lastName?.trim().orEmpty()

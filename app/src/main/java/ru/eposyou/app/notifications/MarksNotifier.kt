@@ -180,7 +180,6 @@ object MarksNotifier {
         val prevJson = store.loadMarksSnapshot()
         store.saveMarksSnapshot(json.encodeToString(currentCounts))
 
-        // First run: save baseline silently without spamming old marks.
         if (prevJson.isNullOrBlank()) return 0
 
         val prevCounts = runCatching {

@@ -140,7 +140,6 @@ data class MarkItem(
     @SerialName("topic_name") val topicName: String? = null,
     @SerialName("control_form_name") val controlFormName: String? = null
 ) {
-    /** Strictly 5-point scale only. */
     fun fiveDisplay(): String {
         val first = values?.firstOrNull() ?: return ""
         val fiveStr = first.five?.content?.takeIf { it.isNotBlank() && it != "null" }
@@ -287,7 +286,6 @@ data class PtpitLesson(
 private val SUBJECT_CODE_PREFIX_REGEX =
     Regex("""^\s*(?:[А-ЯЁA-Z]{1,6}(?:[.\s]+\d+)+)\.?\s*(?:[-–—]\s*)?""")
 
-/** Strips leading curriculum index codes such as "ОП.07 ", "ООД.02 ", "МДК.05.02 ". */
 fun cleanSubjectTitle(raw: String?): String {
     val base = raw.orEmpty()
         .replace("*Д*", "", ignoreCase = true)

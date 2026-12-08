@@ -198,7 +198,7 @@ private fun EposYouRoot(vm: EposViewModel) {
             val context = LocalContext.current
             val notifPermissionLauncher = rememberLauncherForActivityResult(
                 contract = ActivityResultContracts.RequestPermission()
-            ) { /* User decision handled by OS */ }
+            ) { }
 
             LaunchedEffect(Unit) {
                 MarksNotifier.ensureChannel(context)
